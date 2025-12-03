@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Просмотр изображения{% endblock %}
+
+{% block content %}
+    <h1 class="title">Изображение "{{ image.name }}"</h1>
+    <figure class="image">
+        <img src="{{ image.path.url }}" alt="{{ image.name }}">
+    </figure>
+    <p class="mt-4">
+        Размер: {{ image.size }} байт<br>
+        Дата загрузки: {{ image.date }}
+    </p>
+    <p class="mt-4">
+        <a class="button is-link" href="{% url 'images_app:images' %}">← К списку</a>
+    </p>
+{% endblock %}

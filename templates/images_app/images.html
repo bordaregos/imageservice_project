@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Список изображений{% endblock %}
+
+{% block content %}
+    <h1 class="title">Загрузить изображение</h1>
+    <form method="post" enctype="multipart/form-data" class="box">
+        {% csrf_token %}
+        <div class="field">
+            <label class="label">Название</label>
+            <div class="control">
+                {{ form.name }}
+            </div>
+        </div>
+        <div class="field">
+            <label class="label">Файл изображения</label>
+            <div class="control">
+                {{ form.path }}
+            </div>
+        </div>
+        <div class="field">
+            <div class="control">
+                <button class="button is-link" type="submit">Загрузить</button>
+            </div>
+        </div>
+    </form>
+
+    <h2 class="title is-4">Загруженные изображения</h2>
+    <div class="columns is-multiline">
+        {% for image in images %}
+            <div class="column is-one-quarter">
+                <div class="card">
+                    <div class="card-image">
+                        <figure class="image is-4by3">
+                            <a href="{% url 'images_app:image_detail' image.id %}">
+                                <img src="{{ image.path.url }}" alt="{{ image.name }}">
+                            </a>
+                        </figure>
+                    </div>
+                    <div class="card-content">
+                        <p class="title is-6">{{ image.name }}</p>
+                        <p class="subtitle is-7">
+                            Размер: {{ image.size }} байт<br>
+                            Дата: {{ image.date }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>Пока нет загруженных изображений.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

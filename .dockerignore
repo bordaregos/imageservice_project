@@ -1,0 +1,5 @@
+.env.local
+.vscode/
+*.pyc
+__pycache__/
+.git/

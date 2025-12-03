@@ -1,0 +1,8 @@
+[run]
+source = images_app
+omit =
+    */migrations/*
+    */tests.py
+
+[report]
+show_missing = True

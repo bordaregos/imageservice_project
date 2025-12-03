@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Удаление изображений{% endblock %}
+
+{% block content %}
+    <h1 class="title">Удаление изображений</h1>
+    <p class="mb-4">Выберите изображение для удаления.</p>
+
+    <table class="table is-fullwidth">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Превью</th>
+                <th>Название</th>
+                <th>Размер</th>
+                <th>Дата</th>
+                <th>Удалить</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for image in images %}
+                <tr>
+                    <td>{{ image.id }}</td>
+                    <td>
+                        <figure class="image is-64x64">
+                            <img src="{{ image.path.url }}" alt="{{ image.name }}">
+                        </figure>
+                    </td>
+                    <td>{{ image.name }}</td>
+                    <td>{{ image.size }} байт</td>
+                    <td>{{ image.date }}</td>
+                    <td>
+                        <form method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="image_id" value="{{ image.id }}">
+                            <button class="button is-danger is-small" type="submit">
+                                Удалить
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">Нет изображений для удаления.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
